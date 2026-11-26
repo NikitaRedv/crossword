@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кросворд — Crossword</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h1 { text-align: center; }
+
+        .game {
+            display: flex;
+            gap: 35px;
+            justify-content: center;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin-top: 35px;
+        }
+
+        .grid {
+            display: grid;
+            gap: 3px;
+            width: max-content;
+        }
+
+        .cell {
+            width: 42px;
+            height: 42px;
+            background: white;
+            color: #111827;
+            border: 2px solid #64748b;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .cell:focus {
+            background: #bfdbfe;
+            outline: 2px solid #3b82f6;
+        }
+
+        .empty {
+            width: 42px;
+            height: 42px;
+        }
+
+        .questions {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 15px;
+            width: 350px;
+            max-width: 100%;
+        }
+
+        .questions h2 { margin-top: 0; }
+
+        .questions p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        button, .back {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            padding: 13px 22px;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+
+        button:hover, .back:hover {
+            background: #2563eb;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        @media (max-width: 520px) {
+            .grid {
+                grid-template-columns: repeat(10, 29px);
+                gap: 2px;
+            }
+            .cell, .empty {
+                width: 29px;
+                height: 29px;
+            }
+            .cell { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧩 Кросворд: {{ topic_name }}</h1>
+        <a href="{% url 'home' %}" class="back">← На головну</a>
+
+        <div class="game">
+            <div id="grid" class="grid"></div>
+
+            <div class="questions">
+                <h2>Запитання</h2>
+                <p id="progress">Заповнено: 0%</p>
+                <div id="questions"></div>
+                <button onclick="checkAnswers()">Перевірити</button>
+                <button onclick="resetGame()">Очистити</button>
+                <div id="result"></div>
+            </div>
+        </div>
+    </div>
+
+
+    {{ topic|json_script:"crossword-topic" }}
+    <script src="{% static 'crossword/game.js' %}"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crossword — Головна</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 52px;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 19px;
+            margin-bottom: 50px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 35px 25px;
+            border-radius: 16px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            background: #273449;
+        }
+
+        .emoji {
+            font-size: 50px;
+        }
+
+        .card h2 {
+            margin-top: 20px;
+        }
+
+        .card p {
+            color: #94a3b8;
+            min-height: 45px;
+            line-height: 1.5;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 9px;
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            background: #2563eb;
+        }
+
+        @media (max-width: 750px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🧩 Crossword</h1>
+
+    <p class="subtitle">
+        Обери тему та перевір свої знання!
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="emoji">💻</div>
+            <h2>Програмування</h2>
+            <p>Мови програмування, технології та алгоритми.</p>
+            <a href="{% url 'game' 'programming' %}" class="btn">
+                Почати
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🌍</div>
+            <h2>Географія</h2>
+            <p>Країни, материки, океани та міста.</p>
+            <a href="{% url 'game' 'geography' %}" class="btn">
+                Почати
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📜</div>
+            <h2>Історія</h2>
+            <p>Історичні події, особистості та цивілізації.</p>
+            <a href="{% url 'game' 'history' %}" class="btn">
+                Почати
+            </a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
